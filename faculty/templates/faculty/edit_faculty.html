@@ -1,0 +1,391 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Faculty</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            padding:30px;
+        }
+
+        .container{
+            max-width:1200px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,.1);
+        }
+
+        h2{
+            text-align:center;
+            color:#0d6efd;
+            margin-bottom:25px;
+        }
+
+        .section{
+            border:1px solid #ddd;
+            padding:20px;
+            margin-bottom:20px;
+            border-radius:8px;
+        }
+
+        .section h3{
+            color:#0d6efd;
+            margin-bottom:20px;
+        }
+
+        .row{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:20px;
+        }
+
+        .input-box{
+            display:flex;
+            flex-direction:column;
+        }
+
+        .input-box label{
+            font-weight:bold;
+            margin-bottom:8px;
+        }
+
+        .input-box input,
+        .input-box select{
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            font-size:15px;
+        }
+
+        .button-group{
+            text-align:center;
+            margin-top:25px;
+        }
+
+        .button-group button{
+            padding:12px 25px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+            margin:5px;
+        }
+
+        .button-group button[type="submit"]{
+            background:#198754;
+            color:white;
+        }
+
+        .button-group button[type="button"]{
+            background:#dc3545;
+            color:white;
+        }
+
+        img{
+            margin-top:10px;
+            border-radius:5px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Edit Faculty</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<div class="section">
+    <h3>Personal Information</h3>
+
+    <div class="row">
+
+        <div class="input-box">
+            <label>Faculty ID</label>
+            <input type="text" value="{{ faculty.id }}" readonly>
+        </div>
+
+        <div class="input-box">
+            <label>Photo</label>
+            <input type="file" name="photo">
+
+            {% if faculty.photo %}
+            <img src="{{ faculty.photo.url }}" width="120">
+            {% endif %}
+        </div>
+
+        <div class="input-box">
+            <label>First Name</label>
+            <input type="text" name="first_name" value="{{ faculty.first_name }}">
+        </div>
+
+        <div class="input-box">
+            <label>Last Name</label>
+            <input type="text" name="last_name" value="{{ faculty.last_name }}">
+        </div>
+
+        <div class="input-box">
+            <label>Date of Birth</label>
+            <input type="date" name="dob" value="{{ faculty.dob|date:'Y-m-d' }}">
+        </div>
+
+        <div class="input-box">
+            <label>Gender</label>
+
+            <div>
+                <input type="radio" name="gender" value="Male"
+                {% if faculty.gender == "Male" %}checked{% endif %}> Male
+
+                <input type="radio" name="gender" value="Female"
+                {% if faculty.gender == "Female" %}checked{% endif %}> Female
+
+                <input type="radio" name="gender" value="Other"
+                {% if faculty.gender == "Other" %}checked{% endif %}> Other
+            </div>
+        </div>
+
+        <div class="input-box">
+            <label>Blood Group</label>
+
+            <select name="blood_group">
+                <option value="">Select</option>
+                <option value="A+" {% if faculty.blood_group == "A+" %}selected{% endif %}>A+</option>
+                <option value="A-" {% if faculty.blood_group == "A-" %}selected{% endif %}>A-</option>
+                <option value="B+" {% if faculty.blood_group == "B+" %}selected{% endif %}>B+</option>
+                <option value="B-" {% if faculty.blood_group == "B-" %}selected{% endif %}>B-</option>
+                <option value="AB+" {% if faculty.blood_group == "AB+" %}selected{% endif %}>AB+</option>
+                <option value="AB-" {% if faculty.blood_group == "AB-" %}selected{% endif %}>AB-</option>
+                <option value="O+" {% if faculty.blood_group == "O+" %}selected{% endif %}>O+</option>
+                <option value="O-" {% if faculty.blood_group == "O-" %}selected{% endif %}>O-</option>
+            </select>
+        </div>
+                <div class="input-box">
+            <label>Religion</label>
+
+            <select name="religion">
+                <option value="">Select</option>
+                <option value="Hindu" {% if faculty.religion == "Hindu" %}selected{% endif %}>Hindu</option>
+                <option value="Christian" {% if faculty.religion == "Christian" %}selected{% endif %}>Christian</option>
+                <option value="Muslim" {% if faculty.religion == "Muslim" %}selected{% endif %}>Muslim</option>
+                <option value="Sikh" {% if faculty.religion == "Sikh" %}selected{% endif %}>Sikh</option>
+                <option value="Jain" {% if faculty.religion == "Jain" %}selected{% endif %}>Jain</option>
+                <option value="Other" {% if faculty.religion == "Other" %}selected{% endif %}>Other</option>
+            </select>
+        </div>
+
+        <div class="input-box">
+            <label>Community</label>
+
+            <select name="community">
+                <option value="">Select</option>
+                <option value="OC" {% if faculty.community == "OC" %}selected{% endif %}>OC</option>
+                <option value="BC" {% if faculty.community == "BC" %}selected{% endif %}>BC</option>
+                <option value="BCM" {% if faculty.community == "BCM" %}selected{% endif %}>BCM</option>
+                <option value="MBC" {% if faculty.community == "MBC" %}selected{% endif %}>MBC</option>
+                <option value="SC" {% if faculty.community == "SC" %}selected{% endif %}>SC</option>
+                <option value="SCA" {% if faculty.community == "SCA" %}selected{% endif %}>SCA</option>
+                <option value="ST" {% if faculty.community == "ST" %}selected{% endif %}>ST</option>
+            </select>
+        </div>
+
+        <div class="input-box">
+            <label>Nationality</label>
+
+            <select name="nationality">
+                <option value="Indian" {% if faculty.nationality == "Indian" %}selected{% endif %}>Indian</option>
+                <option value="Other" {% if faculty.nationality == "Other" %}selected{% endif %}>Other</option>
+            </select>
+        </div>
+
+        <div class="input-box">
+            <label>Marital Status</label>
+
+            <select name="marital_status">
+                <option value="">Select</option>
+                <option value="Single" {% if faculty.marital_status == "Single" %}selected{% endif %}>Single</option>
+                <option value="Married" {% if faculty.marital_status == "Married" %}selected{% endif %}>Married</option>
+                <option value="Widowed" {% if faculty.marital_status == "Widowed" %}selected{% endif %}>Widowed</option>
+                <option value="Divorced" {% if faculty.marital_status == "Divorced" %}selected{% endif %}>Divorced</option>
+            </select>
+        </div>
+
+        <div class="input-box">
+            <label>Spouse Name</label>
+            <input type="text" name="spouse_name" value="{{ faculty.spouse_name }}">
+        </div>
+
+    </div>
+</div>
+
+<div class="section">
+    <h3>Contact Information</h3>
+
+    <div class="row">
+
+        <div class="input-box">
+            <label>Mobile Number</label>
+            <input type="text" name="mobile" value="{{ faculty.mobile }}">
+        </div>
+
+        <div class="input-box">
+            <label>Alternate Mobile Number</label>
+            <input type="text" name="alternate_mobile" value="{{ faculty.alternate_mobile }}">
+        </div>
+
+        <div class="input-box">
+            <label>Official Email</label>
+            <input type="email" name="official_email" value="{{ faculty.official_email }}">
+        </div>
+
+        <div class="input-box">
+            <label>Personal Email</label>
+            <input type="email" name="personal_email" value="{{ faculty.personal_email }}">
+        </div>
+
+    </div>
+</div>
+
+<div class="section">
+    <h3>Family Information</h3>
+
+    <div class="row">
+
+        <div class="input-box">
+            <label>Father Name</label>
+            <input type="text" name="father_name" value="{{ faculty.father_name }}">
+        </div>
+
+        <div class="input-box">
+            <label>Mother Name</label>
+            <input type="text" name="mother_name" value="{{ faculty.mother_name }}">
+        </div>
+
+    </div>
+</div>
+
+<div class="section">
+    <h3>Identity Information</h3>
+
+    <div class="row">
+
+        <div class="input-box">
+            <label>Aadhaar Number</label>
+            <input type="text" name="aadhaar_number" value="{{ faculty.aadhaar_number }}">
+        </div>
+
+    </div>
+</div>
+    <div class="section">
+    <h3>Address Information</h3>
+
+    <div class="row">
+
+        <div class="input-box">
+            <label>Door No</label>
+            <input type="text" name="door_no" value="{{ faculty.door_no }}">
+        </div>
+
+        <div class="input-box">
+            <label>Street</label>
+            <input type="text" name="street" value="{{ faculty.street }}">
+        </div>
+
+        <div class="input-box">
+            <label>Town / Village</label>
+            <input type="text" name="town" value="{{ faculty.town }}">
+        </div>
+
+        <div class="input-box">
+            <label>District</label>
+            <input type="text" name="district" value="{{ faculty.district }}">
+        </div>
+
+        <div class="input-box">
+            <label>Pincode</label>
+            <input type="text" name="pincode" value="{{ faculty.pincode }}">
+        </div>
+
+        <div class="input-box">
+            <label>Country</label>
+            <input type="text" name="country" value="{{ faculty.country }}">
+        </div>
+
+    </div>
+</div>
+
+<div class="section">
+    <h3>Professional Information</h3>
+
+    <div class="row">
+
+        <div class="input-box">
+            <label>Department</label>
+
+            <select name="department">
+                <option value="">Select Department</option>
+                <option value="Computer Science" {% if faculty.department == "Computer Science" %}selected{% endif %}>Computer Science</option>
+                <option value="Information Technology" {% if faculty.department == "Information Technology" %}selected{% endif %}>Information Technology</option>
+                <option value="Electronics and Communication" {% if faculty.department == "Electronics and Communication" %}selected{% endif %}>Electronics and Communication</option>
+                <option value="Electrical and Electronics" {% if faculty.department == "Electrical and Electronics" %}selected{% endif %}>Electrical and Electronics</option>
+                <option value="Mechanical" {% if faculty.department == "Mechanical" %}selected{% endif %}>Mechanical</option>
+                <option value="Civil" {% if faculty.department == "Civil" %}selected{% endif %}>Civil</option>
+                <option value="MBA" {% if faculty.department == "MBA" %}selected{% endif %}>MBA</option>
+                <option value="Science and Humanities" {% if faculty.department == "Science and Humanities" %}selected{% endif %}>Science and Humanities</option>
+            </select>
+        </div>
+
+        <div class="input-box">
+            <label>Designation</label>
+
+            <select name="designation">
+                <option value="">Select Designation</option>
+                <option value="Professor" {% if faculty.designation == "Professor" %}selected{% endif %}>Professor</option>
+                <option value="Associate Professor" {% if faculty.designation == "Associate Professor" %}selected{% endif %}>Associate Professor</option>
+                <option value="Assistant Professor" {% if faculty.designation == "Assistant Professor" %}selected{% endif %}>Assistant Professor</option>
+                <option value="Head of Department" {% if faculty.designation == "Head of Department" %}selected{% endif %}>Head of Department</option>
+                <option value="Lab Assistant" {% if faculty.designation == "Lab Assistant" %}selected{% endif %}>Lab Assistant</option>
+                <option value="Office Staff" {% if faculty.designation == "Office Staff" %}selected{% endif %}>Office Staff</option>
+            </select>
+        </div>
+
+    </div>
+</div>
+
+<div class="button-group">
+
+    <button type="submit">
+        Update Faculty
+    </button>
+
+    <a href="{% url 'faculty_list' %}">
+        <button type="button">
+            Cancel
+        </button>
+    </a>
+
+</div>
+
+</form>
+
+</div>
+
+</body>
+</html>

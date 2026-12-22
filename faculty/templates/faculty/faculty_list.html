@@ -1,0 +1,212 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty List</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f5f6fa;
+            padding:30px;
+        }
+
+        .container{
+            width:95%;
+            margin:auto;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,.1);
+        }
+
+        h2{
+            text-align:center;
+            color:#0d6efd;
+            margin-bottom:20px;
+        }
+
+        .top-bar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:20px;
+        }
+
+        .btn{
+            text-decoration:none;
+            color:white;
+            padding:10px 18px;
+            border-radius:5px;
+            font-weight:bold;
+        }
+
+        .add-btn{
+            background:#198754;
+        }
+
+        .back-btn{
+            background:#6c757d;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        table th,
+        table td{
+            border:1px solid #ddd;
+            padding:10px;
+            text-align:center;
+        }
+
+        table th{
+            background:#0d6efd;
+            color:white;
+        }
+
+        tr:nth-child(even){
+            background:#f8f9fa;
+        }
+
+        img{
+            border-radius:5px;
+        }
+
+        .edit-btn{
+            background:#0d6efd;
+            color:white;
+            padding:7px 15px;
+            border-radius:5px;
+            text-decoration:none;
+        }
+
+        .delete-btn{
+            background:#dc3545;
+            color:white;
+            padding:7px 15px;
+            border-radius:5px;
+            text-decoration:none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Faculty List</h2>
+
+    <div class="top-bar">
+
+        <a href="{% url 'add_faculty' %}" class="btn add-btn">
+            + Add Faculty
+        </a>
+
+        <a href="{% url 'faculty_dashboard' %}" class="btn back-btn">
+            Dashboard
+        </a>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Photo</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Mobile</th>
+            <th>Email</th>
+            <th>Actions</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for faculty in faculties %}
+
+        <tr>
+
+            <td>{{ faculty.id }}</td>
+
+            <td>
+
+                {% if faculty.photo %}
+
+                    <img src="{{ faculty.photo.url }}" width="60" height="60">
+
+                {% else %}
+
+                    No Photo
+
+                {% endif %}
+
+            </td>
+
+            <td>{{ faculty.first_name }} {{ faculty.last_name }}</td>
+
+            <td>{{ faculty.department }}</td>
+
+            <td>{{ faculty.designation }}</td>
+
+            <td>{{ faculty.mobile }}</td>
+
+            <td>{{ faculty.official_email }}</td>
+
+            <td>
+
+                <a href="{% url 'edit_faculty' faculty.id %}" class="edit-btn">
+                    ✏ Edit
+                </a>
+
+                &nbsp;
+
+                <a href="{% url 'delete_faculty' faculty.id %}" class="delete-btn">
+                    🗑 Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="8">
+
+                No Faculty Records Found
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>

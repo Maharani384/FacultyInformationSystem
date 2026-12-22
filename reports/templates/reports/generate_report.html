@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white text-center">
+            <h3>Generate Faculty Report</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Select Faculty
+                    </label>
+
+                    <select name="faculty" class="form-select" required>
+
+                        <option value="">
+                            ----- Select Faculty -----
+                        </option>
+
+                        {% for f in faculty_list %}
+
+                        <option value="{{ f.id }}">
+                            {{ f.first_name }} {{ f.last_name }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="text-center">
+
+                    <button type="submit" class="btn btn-success">
+                        Generate Report
+                    </button>
+
+                    <a href="{% url 'reports_dashboard' %}" class="btn btn-secondary">
+                        Back
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

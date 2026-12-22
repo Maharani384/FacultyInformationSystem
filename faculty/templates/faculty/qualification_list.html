@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qualification List</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f5f5f5;
+            margin:30px;
+        }
+
+        h2{
+            text-align:center;
+            color:#333;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-bottom:20px;
+            padding:10px 18px;
+            background:#007bff;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+        }
+
+        th,td{
+            border:1px solid #ddd;
+            padding:12px;
+            text-align:center;
+        }
+
+        th{
+            background:#007bff;
+            color:white;
+        }
+
+        tr:nth-child(even){
+            background:#f2f2f2;
+        }
+
+        tr:hover{
+            background:#e9ecef;
+        }
+
+        .no-data{
+            color:red;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Qualification List</h2>
+
+<a href="{% url 'add_qualification' %}" class="btn">
+    + Add Qualification
+</a>
+
+<table>
+
+    <thead>
+        <tr>
+            <th>S.No</th>
+            <th>Faculty Name</th>
+            <th>Qualification</th>
+            <th>Board / University</th>
+            <th>Year of Completion</th>
+            <th>Grade / Percentage</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for q in qualifications %}
+
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ q.faculty }}</td>
+            <td>{{ q.qualification }}</td>
+            <td>{{ q.board_university }}</td>
+            <td>{{ q.year_of_completion }}</td>
+            <td>{{ q.grade_percentage }}</td>
+        </tr>
+
+    {% empty %}
+
+        <tr>
+            <td colspan="6" class="no-data">
+                No Qualification Records Found
+            </td>
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+</body>
+</html>

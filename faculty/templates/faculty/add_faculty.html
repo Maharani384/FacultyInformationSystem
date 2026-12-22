@@ -1,0 +1,428 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Faculty</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f5f6fa;
+            padding:30px;
+        }
+
+        .container{
+            width:95%;
+            max-width:1200px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,.1);
+        }
+
+        h2{
+            text-align:center;
+            color:#0d6efd;
+            margin-bottom:25px;
+        }
+
+        .section{
+            border:1px solid #ddd;
+            padding:20px;
+            border-radius:8px;
+            margin-bottom:25px;
+        }
+
+        .section h3{
+            color:#0d6efd;
+            margin-bottom:20px;
+        }
+
+        .row{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:20px;
+        }
+
+        .input-box{
+            display:flex;
+            flex-direction:column;
+        }
+
+        .input-box label{
+            font-weight:bold;
+            margin-bottom:6px;
+        }
+
+        .input-box input,
+        .input-box select{
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            font-size:15px;
+        }
+
+        .button-group{
+            text-align:center;
+            margin-top:30px;
+        }
+
+        button{
+            padding:12px 25px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+            margin:5px;
+        }
+
+        .save{
+            background:#198754;
+            color:white;
+        }
+
+        .cancel{
+            background:#dc3545;
+            color:white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Add Faculty</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<div class="section">
+
+<h3>Personal Information</h3>
+
+<div class="row">
+
+<div class="input-box">
+<label>Photo</label>
+<input type="file" name="photo">
+</div>
+
+<div class="input-box">
+<label>First Name</label>
+<input type="text" name="first_name" required>
+</div>
+
+<div class="input-box">
+<label>Last Name</label>
+<input type="text" name="last_name" required>
+</div>
+
+<div class="input-box">
+<label>Date of Birth</label>
+<input type="date" name="dob">
+</div>
+
+<div class="input-box">
+
+<label>Gender</label>
+
+<div style="margin-top:10px">
+
+<input type="radio" name="gender" value="Male"> Male
+
+&nbsp;&nbsp;
+
+<input type="radio" name="gender" value="Female"> Female
+
+&nbsp;&nbsp;
+
+<input type="radio" name="gender" value="Other"> Other
+
+</div>
+
+</div>
+
+<div class="input-box">
+
+<label>Blood Group</label>
+
+<select name="blood_group">
+
+<option value="">Select</option>
+
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>AB+</option>
+<option>AB-</option>
+<option>O+</option>
+<option>O-</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Religion</label>
+
+<select name="religion">
+
+<option value="">Select</option>
+
+<option>Hindu</option>
+<option>Christian</option>
+<option>Muslim</option>
+<option>Sikh</option>
+<option>Jain</option>
+<option>Other</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Community</label>
+
+<select name="community">
+
+<option>OC</option>
+<option>BC</option>
+<option>BCM</option>
+<option>MBC</option>
+<option>SC</option>
+<option>SCA</option>
+<option>ST</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Nationality</label>
+
+<select name="nationality">
+
+<option>Indian</option>
+<option>Other</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Marital Status</label>
+
+<select name="marital_status">
+
+<option>Single</option>
+<option>Married</option>
+<option>Widowed</option>
+<option>Divorced</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Spouse Name</label>
+
+<input type="text" name="spouse_name">
+
+</div>
+
+</div>
+
+</div>
+    <div class="section">
+
+<h3>Contact Information</h3>
+
+<div class="row">
+
+<div class="input-box">
+<label>Mobile Number</label>
+<input type="text" name="mobile" required>
+</div>
+
+<div class="input-box">
+<label>Alternate Mobile Number</label>
+<input type="text" name="alternate_mobile">
+</div>
+
+<div class="input-box">
+<label>Official Email</label>
+<input type="email" name="official_email" required>
+</div>
+
+<div class="input-box">
+<label>Personal Email</label>
+<input type="email" name="personal_email">
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h3>Family Information</h3>
+
+<div class="row">
+
+<div class="input-box">
+<label>Father Name</label>
+<input type="text" name="father_name" required>
+</div>
+
+<div class="input-box">
+<label>Mother Name</label>
+<input type="text" name="mother_name" required>
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h3>Identity Information</h3>
+
+<div class="row">
+
+<div class="input-box">
+<label>Aadhaar Number</label>
+<input type="text" name="aadhaar_number" maxlength="12" required>
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h3>Address Information</h3>
+
+<div class="row">
+
+<div class="input-box">
+<label>Door No</label>
+<input type="text" name="door_no" required>
+</div>
+
+<div class="input-box">
+<label>Street</label>
+<input type="text" name="street" required>
+</div>
+
+<div class="input-box">
+<label>Town / Village</label>
+<input type="text" name="town" required>
+</div>
+
+<div class="input-box">
+<label>District</label>
+<input type="text" name="district" required>
+</div>
+
+<div class="input-box">
+<label>Pincode</label>
+<input type="text" name="pincode" required>
+</div>
+
+<div class="input-box">
+<label>Country</label>
+<input type="text" name="country" value="India">
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h3>Professional Information</h3>
+
+<div class="row">
+
+<div class="input-box">
+
+<label>Department</label>
+
+<select name="department" required>
+
+<option value="">Select Department</option>
+<option>Computer Science</option>
+<option>Information Technology</option>
+<option>Electronics and Communication</option>
+<option>Electrical and Electronics</option>
+<option>Mechanical</option>
+<option>Civil</option>
+<option>MBA</option>
+<option>Science and Humanities</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Designation</label>
+
+<select name="designation" required>
+
+<option value="">Select Designation</option>
+<option>Professor</option>
+<option>Associate Professor</option>
+<option>Assistant Professor</option>
+<option>Head of Department</option>
+<option>Lab Assistant</option>
+<option>Office Staff</option>
+
+</select>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="button-group">
+
+<button type="submit" class="save">
+Save Faculty
+</button>
+
+<a href="{% url 'faculty_list' %}">
+<button type="button" class="cancel">
+Cancel
+</button>
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</body>
+</html>

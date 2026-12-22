@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h3>Add Faculty Qualification</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Faculty</label>
+                    {{ form.faculty }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Qualification</label>
+                    {{ form.qualification }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Board / University</label>
+                    {{ form.board_university }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Year of Completion</label>
+                    {{ form.year_of_completion }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Grade / Percentage</label>
+                    {{ form.grade_percentage }}
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Qualification
+                </button>
+
+                <a href="{% url 'qualification_list' %}" class="btn btn-secondary">
+                    Back
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

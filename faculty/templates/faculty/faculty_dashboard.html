@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">
+        <i class="fas fa-home"></i> Faculty Dashboard
+    </h2>
+
+    <div class="row">
+
+        <!-- Add Faculty -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+
+                    <i class="fas fa-user-plus fa-4x text-primary mb-3"></i>
+
+                    <h4>Add Faculty</h4>
+
+                    <p>Add new faculty details into the system.</p>
+
+                    <a href="{% url 'add_faculty' %}" class="btn btn-primary">
+                        Add Faculty
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Qualification -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+
+                    <i class="fas fa-graduation-cap fa-4x text-success mb-3"></i>
+
+                    <h4>Qualification</h4>
+
+                    <p>Add and manage faculty qualifications.</p>
+
+                    <a href="{% url 'add_qualification' %}" class="btn btn-success">
+                        Qualification
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+
+                    <i class="fas fa-briefcase fa-4x text-warning mb-3"></i>
+
+                    <h4>Experience</h4>
+
+                    <p>Add and manage faculty experience.</p>
+
+                   <a href="{% url 'add_experience' %}" class="btn btn-warning text-white">
+    Experience
+</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="row">
+
+        <!-- View Faculty -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+
+                    <i class="fas fa-users fa-4x text-info mb-3"></i>
+
+                    <h4>View Faculty</h4>
+
+                    <p>View all faculty records.</p>
+
+                    <a href="{% url 'faculty_list' %}" class="btn btn-info text-white">
+                        View Faculty
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+
+                    <i class="fas fa-chart-bar fa-4x text-danger mb-3"></i>
+
+                    <h4>Reports</h4>
+
+                    <p>Generate faculty reports.</p>
+
+                    <a href="{% url 'reports_dashboard' %}" class="btn btn-danger">
+    Reports
+</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <!-- Statistics -->
+
+    <div class="row">
+
+        <div class="col-md-6 mb-4">
+            <div class="card bg-primary text-white shadow">
+                <div class="card-body">
+
+                    <h5>Total Faculty</h5>
+
+                    <h1>{{ total_faculty }}</h1>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card bg-success text-white shadow">
+                <div class="card-body">
+
+                    <h5>System Status</h5>
+
+                    <h3>Active</h3>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

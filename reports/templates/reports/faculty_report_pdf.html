@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<style>
+
+body{
+font-family: Helvetica;
+font-size:12px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-bottom:20px;
+}
+
+table,th,td{
+border:1px solid black;
+}
+
+th{
+background:#d9d9d9;
+padding:6px;
+}
+
+td{
+padding:6px;
+}
+
+h1,h2,h3{
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>FACULTY PROFILE</h1>
+
+<hr>
+
+<h3>Personal Information</h3>
+
+<table>
+
+<tr><th>Name</th><td>{{ faculty.first_name }} {{ faculty.last_name }}</td></tr>
+
+<tr><th>Gender</th><td>{{ faculty.gender }}</td></tr>
+
+<tr><th>Date of Birth</th><td>{{ faculty.dob }}</td></tr>
+
+<tr><th>Mobile</th><td>{{ faculty.mobile }}</td></tr>
+
+<tr><th>Official Email</th><td>{{ faculty.official_email }}</td></tr>
+
+<tr><th>Department</th><td>{{ faculty.department }}</td></tr>
+
+<tr><th>Designation</th><td>{{ faculty.designation }}</td></tr>
+
+</table>
+
+<h3>Qualification Details</h3>
+
+<table>
+
+<tr>
+
+<th>S.No</th>
+
+<th>Qualification</th>
+
+<th>University</th>
+
+<th>Year</th>
+
+<th>Grade</th>
+
+</tr>
+
+{% for q in qualifications %}
+
+<tr>
+
+<td>{{ forloop.counter }}</td>
+
+<td>{{ q.qualification }}</td>
+
+<td>{{ q.board_university }}</td>
+
+<td>{{ q.year_of_completion }}</td>
+
+<td>{{ q.grade_percentage }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<h3>Experience Details</h3>
+
+<table>
+
+<tr>
+
+<th>S.No</th>
+
+<th>Institution</th>
+
+<th>Designation</th>
+
+<th>From</th>
+
+<th>To</th>
+
+<th>Salary</th>
+
+</tr>
+
+{% for e in experiences %}
+
+<tr>
+
+<td>{{ forloop.counter }}</td>
+
+<td>{{ e.institution }}</td>
+
+<td>{{ e.designation }}</td>
+
+<td>{{ e.from_date }}</td>
+
+<td>{{ e.to_date }}</td>
+
+<td>{{ e.last_salary }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>
